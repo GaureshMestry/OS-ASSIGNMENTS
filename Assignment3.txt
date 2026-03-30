@@ -1,0 +1,182 @@
+Q1)
+osboxes@osboxes:~/documents/one$ ls -a
+.   111.txt  1.txt   2.txt  4.txt  6.txt  8.txt  dir2       two
+..  11.txt   22.txt  3.txt  5.txt  7.txt  dir1   file1.txt
+
+Q2)
+osboxes@osboxes:~/documents/one$ rename 's/.txt/.htm/' *.txt
+osboxes@osboxes:~/documents/one$ ls
+111.htm  1.htm   2.htm  4.htm  6.htm  8.htm  dir2       two
+11.htm   22.htm  3.htm  5.htm  7.htm  dir1   file1.htm
+
+Q3)
+osboxes@osboxes:~/documents/one$ ls
+111.htm  1.htm   2.htm  4.htm  6.htm  8.htm  dir2       link.txt
+11.htm   22.htm  3.htm  5.htm  7.htm  dir1   file1.htm  two
+
+Q4)
+osboxes@osboxes:~/documents/one$ ln file.txt hardlink.txt
+osboxes@osboxes:~/documents/one$ ls
+111.htm  1.htm   2.htm  4.htm  6.htm  8.htm  dir2       file.txt      link.txt
+11.htm   22.htm  3.htm  5.htm  7.htm  dir1   file1.htm  hardlink.txt  two
+
+Q5)
+osboxes@osboxes:~/documents/one$ stat file.txt
+  File: file.txt
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 8,2	Inode: 8129725     Links: 2
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/ osboxes)   Gid: ( 1000/ osboxes)
+Access: 2026-03-27 22:14:34.513576886 +0530
+Modify: 2026-03-27 22:14:34.513576886 +0530
+Change: 2026-03-27 22:14:37.214032337 +0530
+ Birth: 2026-03-27 22:14:34.513576886 +0530
+
+Q6)
+osboxes@osboxes:~/documents/one$ touch -t 202401011200 file.txt
+osboxes@osboxes:~/documents/one$ stat file.txt
+  File: file.txt
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 8,2	Inode: 8129725     Links: 2
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/ osboxes)   Gid: ( 1000/ osboxes)
+Access: 2024-01-01 12:00:00.000000000 +0530
+Modify: 2024-01-01 12:00:00.000000000 +0530
+Change: 2026-03-27 22:15:19.261567638 +0530
+ Birth: 2026-03-27 22:14:34.513576886 +0530
+
+Q7)
+osboxes@osboxes:~/documents/one$ touch file1.txt
+osboxes@osboxes:~/documents/one$ ls
+111.htm  22.htm  4.htm  7.htm  dir2       file.txt      two
+11.htm   2.htm   5.htm  8.htm  file1.htm  hardlink.txt
+1.htm    3.htm   6.htm  dir1   file1.txt  link.txt
+
+Q8)
+osboxes@osboxes:~/documents/one$ tail -n +5 file.txt
+
+Q9)
+osboxes@osboxes:~/documents/one$ init 0
+
+Q10)
+osboxes@osboxes:~/documents/one$ whoami
+osboxes
+
+Q11)
+osboxes@osboxes:~/documents/one$ tty
+/dev/pts/0
+
+Q12)
+osboxes@osboxes:~/documents/one$ who am i
+osboxes@osboxes:~/documents/one$ who
+osboxes  seat0        2026-03-27 21:08 (login screen)
+osboxes  tty2         2026-03-27 21:08 (tty2)
+
+Q13)
+osboxes@osboxes:~/documents/one$ users
+osboxes osboxes
+
+Q14)
+osboxes@osboxes:~/documents/one$ who
+osboxes  seat0        2026-03-27 21:08 (login screen)
+osboxes  tty2         2026-03-27 21:08 (tty2)
+
+Q15)
+osboxes@osboxes:~/documents/one$ grep "word" file.txt
+this is the new word 
+word is mobile computing
+
+Q16)
+osboxes@osboxes:~/documents/one$ chmod 444 file.txt
+osboxes@osboxes:~/documents/one$ stat file.txt
+  File: file.txt
+  Size: 46        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 8129725     Links: 2
+Access: (0444/-r--r--r--)  Uid: ( 1000/ osboxes)   Gid: ( 1000/ osboxes)
+Access: 2026-03-27 22:21:22.523310383 +0530
+Modify: 2026-03-27 22:21:14.443904382 +0530
+Change: 2026-03-27 22:22:27.195567181 +0530
+ Birth: 2026-03-27 22:14:34.513576886 +0530
+
+Q17)
+osboxes@osboxes:~/documents/one$ chmod 777 file.txt
+osboxes@osboxes:~/documents/one$ stat file.txt
+  File: file.txt
+  Size: 46        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 8129725     Links: 2
+Access: (0777/-rwxrwxrwx)  Uid: ( 1000/ osboxes)   Gid: ( 1000/ osboxes)
+Access: 2026-03-27 22:21:22.523310383 +0530
+Modify: 2026-03-27 22:21:14.443904382 +0530
+Change: 2026-03-27 22:22:54.993098079 +0530
+ Birth: 2026-03-27 22:14:34.513576886 +0530
+
+Q18)
+osboxes@osboxes:~/documents/one$ wc < file.txt > output.txt
+osboxes@osboxes:~/documents/one$ cat output.txt
+ 1  9 46
+
+Q19)
+osboxes@osboxes:~/documents/one$ who | wc
+      2      11     100
+
+Q20)
+osboxes@osboxes:~/documents/one$ head -n 10 file.txt | tail -n 6
+this is the new word 
+word is mobile computing
+
+Q21)
+osboxes@osboxes:~/documents/one$ sort file.txt | uniq
+this is the new word 
+word is mobile computing
+
+Q22)
+osboxes@osboxes:~/documents/one$ who | grep -v 'tty[2-4]'
+osboxes  seat0        2026-03-27 21:08 (login screen)
+
+Q23)
+osboxes@osboxes:~/documents/one$ ls -lS
+total 64
+drwxrwxr-x 2 osboxes osboxes 4096 Mar 27 21:43 dir1
+drwxrwxrwx 2 osboxes osboxes 4096 Mar 27 22:00 dir2
+drwxrwxr-x 3 osboxes osboxes 4096 Mar 24 17:10 two
+-rw-rw-r-- 1 osboxes osboxes  212 Mar 25 06:17 1.htm
+-rw-rw-r-- 1 osboxes osboxes  118 Mar 25 06:19 5.htm
+-rw-rw-r-- 1 osboxes osboxes  106 Mar 25 06:18 4.htm
+-rw-rw-r-- 1 osboxes osboxes   50 Mar 25 06:25 6.htm
+-rw-rw-r-- 1 osboxes osboxes   48 May 14  2002 22.htm
+-rw-rw-r-- 1 osboxes osboxes   46 Mar 27 21:42 file1.htm
+-rwxrwxrwx 2 osboxes osboxes   46 Mar 27 22:21 file.txt
+-rwxrwxrwx 2 osboxes osboxes   46 Mar 27 22:21 hardlink.txt
+-rw-rw-r-- 1 osboxes osboxes   28 Mar 24 18:28 2.htm
+-rw-rw-r-- 1 osboxes osboxes   28 Mar 25 06:26 7.htm
+-rw-rw-r-- 1 osboxes osboxes   28 Mar 25 06:27 8.htm
+-rw-rw-r-- 1 osboxes osboxes   17 Mar 24 15:41 3.htm
+-rw-rw-r-- 1 osboxes osboxes    9 Mar 27 22:23 output.txt
+lrwxrwxrwx 1 osboxes osboxes    8 Mar 27 22:13 link.txt -> file.txt
+-rw-rw-r-- 1 osboxes osboxes    0 Mar 24 06:12 111.htm
+-rw-rw-r-- 1 osboxes osboxes    0 Mar 24 06:12 11.htm
+-rw-rw-r-- 1 osboxes osboxes    0 Mar 27 22:15 file1.txt
+
+Q24)
+osboxes@osboxes:~/documents/one$ ls | wc -l
+20
+
+Q25)
+osboxes@osboxes:~/documents/one$ ls -a | grep '^\.'
+.
+..
+
+Q26)
+osboxes@osboxes:~/documents/one$ tr 'a-z' 'A-Z' < file.txt
+THIS IS THE NEW WORD 
+WORD IS MOBILE COMPUTING
+
+osboxes@osboxes:~/documents/one$ tr -s ' ' < file.txt
+this is the new word 
+word is mobile computing
+
+Q27)
+osboxes@osboxes:~/documents/one$ cut -d',' -f1 file.txt
+this is the new word 
+word is mobile computing
+
+
+

@@ -1,0 +1,74 @@
+Assignment 4
+osboxes@osboxes:~/documents/practice$ touch data.txt
+osboxes@osboxes:~/documents/practice$ cat > data.txt
+Linux is open source.
+In Linux everything is file
+files have permissions.
+files have inode no.
+files have size.
+there are several types of files
+osboxes@osboxes:~/documents/practice$ cat  data.txt
+Linux is open source.
+In Linux everything is file
+files have permissions.
+files have inode no.
+files have size.
+there are several types of files
+
+1)
+osboxes@osboxes:~/documents/practice$ wc -w -m -l data.txt
+  6  25 145 data.txt
+
+2)
+osboxes@osboxes:~/documents/practice$ grep "files" data.txt
+files have permissions.
+files have inode no.
+files have size.
+there are several types of files
+
+3)
+osboxes@osboxes:~/documents/practice$ grep -w "file" data.txt
+In Linux everything is file
+
+4)
+osboxes@osboxes:~/documents/practice$ grep -v "files" data.txt
+Linux is open source.
+In Linux everything is file
+
+5)
+osboxes@osboxes:~/documents/practice$ grep -n "have" data.txt
+3:files have permissions.
+4:files have inode no.
+5:files have size.
+
+6)
+osboxes@osboxes:~/documents/practice$ grep "^f" data.txt
+files have permissions.
+files have inode no.
+files have size.
+
+7)
+osboxes@osboxes:~/documents/practice$ grep "[.$]" data.txt
+Linux is open source.
+files have permissions.
+files have inode no.
+files have size.
+
+8)
+osboxes@osboxes:~/documents/practice$ head -2 data.txt
+Linux is open source.
+In Linux everything is file
+
+9)
+osboxes@osboxes:~/documents/practice$ tail -3  data.txt
+files have inode no.
+files have size.
+there are several types of files
+
+10)
+osboxes@osboxes:~/documents/practice$ head -n 5 data.txt | tail -n 3 
+files have permissions.
+files have inode no.
+files have size.
+
+

@@ -1,0 +1,33 @@
+Assignment 6
+osboxes@osboxes:~/documents/assignment6/18oct$ ls
+1.txt  2.txt  3.txt  4.txt  dir1  dir2  dir3
+
+Q1)
+osboxes@osboxes:~/documents/assignment6/18oct$ find . -type d
+.
+./dir1
+./dir3
+./dir2
+
+Q2)
+osboxes@osboxes:~/documents/assignment6/18oct$ find . -type f
+./3.txt
+./2.txt
+./4.txt
+./1.txt
+
+Q3)
+osboxes@osboxes:~/documents/assignment6/18oct$ chmod 755 2.txt
+osboxes@osboxes:~/documents/assignment6/18oct$ stat 2.txt
+  File: 2.txt
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 8,2	Inode: 8129735     Links: 1
+Access: (0755/-rwxr-xr-x)  Uid: ( 1000/ osboxes)   Gid: ( 1000/ osboxes)
+Access: 2026-03-27 22:28:15.337748980 +0530
+Modify: 2026-03-27 22:28:15.337748980 +0530
+Change: 2026-03-27 22:36:21.106500735 +0530
+ Birth: 2026-03-27 22:28:15.325745322 +0530
+
+Q4)
+osboxes@osboxes:~/documents/assignment6/18oct$ find . -name "4.txt"
+./4.txt

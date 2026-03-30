@@ -1,0 +1,157 @@
+Assignment 1
+
+Q1)osboxes@osboxes:~/documents/one$ cat 1.txt
+2024-03-15  Meeting notes
+2023-11-20  Project launch
+2024-01-05  Budget review
+2023-05-12  Planning phase
+osboxes@osboxes:~/documents/one$ sort -M 1.txt
+2023-05-12  Planning phase
+2023-11-20  Project launch
+2024-01-05  Budget review
+2024-03-15  Meeting notes
+
+Q2)osboxes@osboxes:~/documents/one$ ls -s 
+total 16
+0 111.txt  0 11.txt  4 1.txt  4 2.txt  4 3.txt  4 two
+osboxes@osboxes:~/documents/one$ 
+
+Q3)osboxes@osboxes:~/documents/one$ ls -i 
+8129010 111.txt  8129009 11.txt  8129008 1.txt  8129025 2.txt  8129326 3.txt  8129011 two
+osboxes@osboxes:~/documents/one$ 
+
+Q4)osboxes@osboxes:~/documents/one$ ls one two
+ls: cannot access 'one': No such file or directory
+two:
+22.txt  2.txt  three
+osboxes@osboxes:~/documents/one$ 
+
+Q5)osboxes@osboxes:~/documents/one$ touch 22.txt
+osboxes@osboxes:~/documents/one$ cat > 22.txt
+Vedant Chaudhari 
+osboxes@osboxes:~/documents/one$ cat 22.txt
+Vedant Chaudhari
+
+1)osboxes@osboxes:~/documents/one$ cat >> 22.txt
+Ravet PCMC
+Maharashtra   
+411044
+
+
+2)osboxes@osboxes:~/documents/one$ cat 22.txt
+Vedant Chaudhari
+Ravet PCMC
+Maharashtra 
+411044
+
+
+Q6)osboxes@osboxes:~/documents/one$ touch -t 200205140202 22.txt
+osboxes@osboxes:~/documents/one$ stat 22.txt
+  File: 22.txt
+  Size: 48        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 8129039     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/ osboxes)   Gid: ( 1000/ osboxes)
+Access: 2002-05-14 02:02:00.000000000 +0530
+Modify: 2002-05-14 02:02:00.000000000 +0530
+Change: 2026-03-24 18:48:08.955949888 +0530
+ Birth: 2026-03-24 18:43:37.230897243 +0530
+
+
+Q7)
+osboxes@osboxes:~/documents$ mkdir one
+osboxes@osboxes:~/documents$ cd one
+osboxes@osboxes:~/documents/one$ touch 1.txt 11.txt 111.txt
+osboxes@osboxes:~/documents/one$ mkdir two
+osboxes@osboxes:~/documents/one$ cd two
+osboxes@osboxes:~/documents/one/two$ touch 2.txt 22.txt 222.txt
+osboxes@osboxes:~/documents/one/two$ mkdir three
+osboxes@osboxes:~/documents/one/two$ cd three
+osboxes@osboxes:~/documents/one/two/three$ touch 3.txt 33.txt 333.txt
+osboxes@osboxes:~/documents/one/two/three$ mkdir four 
+osboxes@osboxes:~/documents/one/two/three$ cd four 
+osboxes@osboxes:~/documents/one/two/three/four$ touch 4.txt 44.txt 444.txt
+osboxes@osboxes:~/documents/one/two/three/four$ mkdir five
+osboxes@osboxes:~/documents/one/two/three/four$ cd five
+osboxes@osboxes:~/documents/one/two/three/four/five$ touch 5.txt 55.txt 555.txt
+osboxes@osboxes:~/documents/one/two/three/four/five$ cd ~
+
+Q8)
+1)osboxes@osboxes:~$ ls documents/one/two/three/four/five
+555.txt  55.txt  5.txt
+
+2)osboxes@osboxes:~$ echo "Vedant Chaudhari" >> documents/one/two/three/four/44.txt
+osboxes@osboxes:~$ cd documents/one/two/three/four
+osboxes@osboxes:~/documents/one/two/three/four$ cat 44.txt
+Vedant Chaudhari
+osboxes@osboxes:~/documents/one/two/three/four$ 
+
+3)osboxes@osboxes:~/documents/one/two/three/four$ cd five && rm -r 555.txt
+osboxes@osboxes:~/documents/one/two/three/four/five$ ls
+55.txt  5.txt
+
+4)osboxes@osboxes:~$ cd documents/one/two/three/four/five
+osboxes@osboxes:~/documents/one/two/three/four/five$ ls
+55.txt  5.txt
+
+
+
+5)osboxes@osboxes:~/documents/one/two/three/four/five$ echo "Mobile Computing" >> ../../3.txt
+osboxes@osboxes:~/documents/one/two/three/four/five$ cd ../../
+osboxes@osboxes:~/documents/one/two/three$ ls
+333.txt  33.txt  3.txt  cd  four
+osboxes@osboxes:~/documents/one/two/three$ cat 3.txt
+Mobile Computing
+
+6)osboxes@osboxes:~/documents/one/two/three/four/five$ cd ../../../ && ls
+222.txt  22.txt  2.txt  three
+osboxes@osboxes:~/documents/one/two$ 
+
+7)osboxes@osboxes:~/documents/one/two/three/four/five$ rm -r ../../../222.txt
+osboxes@osboxes:~/documents/one/two/three/four/five$ cd ../../../
+osboxes@osboxes:~/documents/one/two$ ls
+22.txt  2.txt  three
+
+8) osboxes@osboxes:~/documents/one/two$ cd ..
+osboxes@osboxes:~/documents/one$ 
+
+
+9) osboxes@osboxes:~/documents/one$ rm two/three/four/five/*.txt
+osboxes@osboxes:~/documents/one$ cd two/three/four/five
+osboxes@osboxes:~/documents/one/two/three/four/five$ ls
+osboxes@osboxes:~/documents/one/two/three/four/five$ 
+
+10) osboxes@osboxes:~/documents/one$ rm -r two/three/four/five
+osboxes@osboxes:~/documents/one$ cd two/three/four
+osboxes@osboxes:~/documents/one/two/three/four$ cd five
+bash: cd: five: No such file or directory
+
+11)osboxes@osboxes:~/documents/one/two/three$ cd ../../
+osboxes@osboxes:~/documents/one$ rm -r two/three/four
+osboxes@osboxes:~/documents/one$ cd two/three/four
+bash: cd: two/three/four: No such file or directory
+osboxes@osboxes:~/documents/one$ 
+
+12)osboxes@osboxes:~/documents/one$ cd ~
+osboxes@osboxes:~$ ls
+Desktop    Documents   Downloads  Pictures  snap       Videos
+documents  doucuments  Music      Public    Templates
+osboxes@osboxes:~$ 
+
+
+
+
+
+13)osboxes@osboxes:~/documents/one/two/three$ touch -t 200205140202 3.txt
+osboxes@osboxes:~/documents/one/two/three$ stat 3.txt
+  File: 3.txt
+  Size: 17        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 8129018     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/ osboxes)   Gid: ( 1000/ osboxes)
+Access: 2002-05-14 02:02:00.000000000 +0530
+Modify: 2002-05-14 02:02:00.000000000 +0530
+Change: 2026-03-24 16:58:37.101506367 +0530
+ Birth: 2026-03-24 06:12:51.936265326 +0530
+osboxes@osboxes:~/documents/one/two/three$ 
+
+
+

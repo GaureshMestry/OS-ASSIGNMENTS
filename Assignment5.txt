@@ -1,0 +1,58 @@
+1)
+osboxes@osboxes:~/documents/practice2$ wc -l grade.txt
+9 grade.txt
+
+2) 
+osboxes@osboxes:~/documents/practice2$ grep -w "A" grade.txt
+John Smith: A
+Emily Wong: A
+James Johnson: A
+
+3)
+osboxes@osboxes:~/documents/practice2$ grep "B" grade.txt
+Mary Johnson: B
+David Lee: B
+Edwin Albert: B
+
+4)
+osboxes@osboxes:~/documents/practice2$ grep "E" grade.txt | grep "B" 
+Edwin Albert: B
+
+5)
+osboxes@osboxes:~/documents/practice2$ cut -d " " -f 1,2  grade.txt
+---------------------
+John Smith:
+Mary Johnson:
+Alex Rodriguez:
+Emily Wong:
+David Lee:
+James Johnson:
+Edwin Albert:
+---------------------
+
+6)
+osboxes@osboxes:~/documents/practice2$ cut -d " " -f 3  grade.txt
+---------------------
+A
+B
+C
+A
+B
+A
+B
+---------------------
+
+7)
+osboxes@osboxes:~/documents/practice2$ cut -d " " -f 1,3  grade.txt
+---------------------
+John A
+Mary B
+Alex C
+Emily A
+David B
+James A
+Edwin B
+---------------------
+
+
+
